@@ -1,0 +1,11 @@
+{
+	"name": "copy_ps_data",
+	"properties": {
+		"parameters": {
+			"table": {
+				"type": "string"
+			}
+		},
+		"annotations": []
+	}
+}

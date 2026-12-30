@@ -1086,9 +1086,8 @@
 						"userProperties": [],
 						"typeProperties": {
 							"source": {
-								"type": "AzureSqlSource",
-								"queryTimeout": "02:00:00",
-								"partitionOption": "None"
+								"type": "PostgreSqlV2Source",
+								"queryTimeout": "02:00:00"
 							},
 							"sink": {
 								"type": "DelimitedTextSink",
@@ -1113,17 +1112,10 @@
 						},
 						"inputs": [
 							{
-								"referenceName": "AzureSqlTable1",
+								"referenceName": "PostgreSqlTable1",
 								"type": "DatasetReference",
 								"parameters": {
-									"schema": {
-										"value": "@pipeline().parameters.database",
-										"type": "Expression"
-									},
-									"table": {
-										"value": "@pipeline().parameters.table",
-										"type": "Expression"
-									}
+									"table": "customers"
 								}
 							}
 						],
@@ -1146,9 +1138,6 @@
 					"elapsedTimeMetric": {}
 				},
 				"parameters": {
-					"database": {
-						"type": "string"
-					},
 					"table": {
 						"type": "string"
 					}
@@ -1156,7 +1145,7 @@
 				"annotations": []
 			},
 			"dependsOn": [
-				"[concat(variables('factoryId'), '/datasets/AzureSqlTable1')]",
+				"[concat(variables('factoryId'), '/datasets/PostgreSqlTable1')]",
 				"[concat(variables('factoryId'), '/datasets/ps_data')]"
 			]
 		},
@@ -1398,10 +1387,14 @@
 					"location": {
 						"type": "AzureBlobFSLocation",
 						"fileName": {
-							"value": "@concat(\n    toLower(dataset().container),\n    '_',\n    formatDateTime(utcNow(),'yyyy-MM-dd_HH-mm-ss')\n)",
+							"value": "@concat(\n    toLower(dataset().folder),\n    '_',\n    formatDateTime(utcNow(),'yyyy-MM-dd_HH-mm-ss')\n)",
 							"type": "Expression"
 						},
 						"folderPath": {
+							"value": "@dataset().folder",
+							"type": "Expression"
+						},
+						"fileSystem": {
 							"value": "@dataset().container",
 							"type": "Expression"
 						}

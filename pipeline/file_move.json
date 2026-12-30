@@ -4,6 +4,7 @@
 		"activities": [
 			{
 				"name": "Get Metadata1",
+				"description": "metada",
 				"type": "GetMetadata",
 				"dependsOn": [],
 				"policy": {

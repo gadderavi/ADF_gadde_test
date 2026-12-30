@@ -1,0 +1,21 @@
+{
+	"name": "ps_data",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_E2E",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}

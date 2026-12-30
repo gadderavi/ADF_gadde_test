@@ -1,0 +1,36 @@
+{
+	"name": "copy_csv",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_AzureDataLakeStorage",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"table": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@concat(\r\n    toLower(dataset().table),\r\n    '_',\r\n    formatDateTime(utcNow(),'yyyy-MM-dd_HH-mm-ss')\r\n)",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@toLower(dataset().table)",
+					"type": "Expression"
+				},
+				"fileSystem": "input"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,22 @@
+{
+	"name": "Ravi-gadde-pipeline-test",
+	"properties": {
+		"globalParameters": {
+			"gmail": {
+				"type": "string",
+				"value": "ravigadde081998@gmail.com"
+			}
+		},
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "australiaeast",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "0f0530a3-483f-464a-8ea0-a26917163095",
+		"tenantId": "7332c9b9-a8de-4ce3-8925-3f67f47019b4"
+	}
+}

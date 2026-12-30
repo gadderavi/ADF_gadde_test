@@ -1,0 +1,127 @@
+{
+	"name": "mail",
+	"properties": {
+		"activities": [
+			{
+				"name": "send_mail",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Set variable1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": "https://prod-13.southindia.logic.azure.com:443/workflows/f5c9defe524b43f9bf8dc070c9434b7e/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=R2KGEPPzxvyo7WFKjxWbekwmXe47YXEeD7K45NkyqIE",
+					"body": {
+						"value": "@variables('send_email')",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Set variable1",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "email-subject",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					},
+					{
+						"activity": "email-body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "send_email",
+					"value": {
+						"value": "{\"email_to\":\"@{pipeline().parameters.email_to}\",\n\"subject\":\"@{variables('email-subject')}\",\n\"body\":\"@{variables('email-body')}\"}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "email-subject",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email-subject",
+					"value": {
+						"value": "@{pipeline().parameters.table}-@{pipeline().parameters.status}",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "email-body",
+				"type": "SetVariable",
+				"dependsOn": [],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "email-body",
+					"value": {
+						"value": "Ingestion of @{pipeline().parameters.table} completed , please find the @{pipeline().parameters.status} ",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"email_to": {
+				"type": "string"
+			},
+			"table": {
+				"type": "String"
+			},
+			"status": {
+				"type": "string"
+			}
+		},
+		"variables": {
+			"send_email": {
+				"type": "String"
+			},
+			"email-subject": {
+				"type": "String"
+			},
+			"email-body": {
+				"type": "String"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-27T00:30:44Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

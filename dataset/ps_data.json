@@ -19,10 +19,14 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": {
-					"value": "@concat(\n    toLower(dataset().container),\n    '_',\n    formatDateTime(utcNow(),'yyyy-MM-dd_HH-mm-ss')\n)",
+					"value": "@concat(\n    toLower(dataset().folder),\n    '_',\n    formatDateTime(utcNow(),'yyyy-MM-dd_HH-mm-ss')\n)",
 					"type": "Expression"
 				},
 				"folderPath": {
+					"value": "@dataset().folder",
+					"type": "Expression"
+				},
+				"fileSystem": {
 					"value": "@dataset().container",
 					"type": "Expression"
 				}

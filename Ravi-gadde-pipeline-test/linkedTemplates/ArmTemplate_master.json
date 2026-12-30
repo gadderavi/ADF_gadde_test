@@ -11,9 +11,29 @@
 			"type": "secureString",
 			"metadata": "Secure string for 'password' of 'ls_AzureSql'"
 		},
+		"LS_ADLS_E2E_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://gaddeteste2estorage.dfs.core.windows.net/"
+		},
 		"LS_AzureDataLakeStorage_properties_typeProperties_url": {
 			"type": "string",
 			"defaultValue": "https://gaddeteststorage.dfs.core.windows.net/"
+		},
+		"PostgreSql1_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-crimson-wildflower-bkv2jx9g-pooler.c-2.ap-southeast-2.aws.neon.tech"
+		},
+		"PostgreSql1_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"PostgreSql1_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"ls_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://gaddeteykeyvault.vault.azure.net/"
 		},
 		"ls_AzureSql_properties_typeProperties_server": {
 			"type": "string",
@@ -57,8 +77,14 @@
 					"ls_AzureSql_password": {
 						"value": "[parameters('ls_AzureSql_password')]"
 					},
+					"LS_ADLS_E2E_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_E2E_properties_typeProperties_url')]"
+					},
 					"LS_AzureDataLakeStorage_properties_typeProperties_url": {
 						"value": "[parameters('LS_AzureDataLakeStorage_properties_typeProperties_url')]"
+					},
+					"ls_AzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('ls_AzureKeyVault_properties_typeProperties_baseUrl')]"
 					},
 					"ls_AzureSql_properties_typeProperties_server": {
 						"value": "[parameters('ls_AzureSql_properties_typeProperties_server')]"
@@ -68,6 +94,15 @@
 					},
 					"ls_AzureSql_properties_typeProperties_userName": {
 						"value": "[parameters('ls_AzureSql_properties_typeProperties_userName')]"
+					},
+					"PostgreSql1_properties_typeProperties_server": {
+						"value": "[parameters('PostgreSql1_properties_typeProperties_server')]"
+					},
+					"PostgreSql1_properties_typeProperties_database": {
+						"value": "[parameters('PostgreSql1_properties_typeProperties_database')]"
+					},
+					"PostgreSql1_properties_typeProperties_username": {
+						"value": "[parameters('PostgreSql1_properties_typeProperties_username')]"
 					}
 				}
 			},

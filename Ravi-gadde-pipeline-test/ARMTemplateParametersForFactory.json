@@ -8,8 +8,23 @@
 		"ls_AzureSql_password": {
 			"value": ""
 		},
+		"LS_ADLS_E2E_properties_typeProperties_url": {
+			"value": "https://gaddeteste2estorage.dfs.core.windows.net/"
+		},
 		"LS_AzureDataLakeStorage_properties_typeProperties_url": {
 			"value": "https://gaddeteststorage.dfs.core.windows.net/"
+		},
+		"PostgreSql1_properties_typeProperties_server": {
+			"value": "ep-crimson-wildflower-bkv2jx9g-pooler.c-2.ap-southeast-2.aws.neon.tech"
+		},
+		"PostgreSql1_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"PostgreSql1_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"ls_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://gaddeteykeyvault.vault.azure.net/"
 		},
 		"ls_AzureSql_properties_typeProperties_server": {
 			"value": "gaddedemo-test-sever.database.windows.net"

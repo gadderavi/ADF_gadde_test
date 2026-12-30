@@ -1,0 +1,25 @@
+{
+	"name": "PS_table",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_ADLS_E2E",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"conatiner": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileSystem": {
+					"value": "@dataset().conatiner",
+					"type": "Expression"
+				}
+			}
+		}
+	}
+}

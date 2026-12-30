@@ -45,6 +45,7 @@
 			},
 			{
 				"name": "Filter1",
+				"description": "filter",
 				"type": "Filter",
 				"dependsOn": [
 					{
